@@ -1,0 +1,126 @@
+---
+import { helpers, type Lang } from '../lib/i18n';
+import { TOPICS, HARDWARE, sundayLabel } from '../data/journal';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { t } = helpers(lang);
+---
+
+<div class="band y">
+  <div class="in stack">
+    <h1>{t('One year, 52 Sundays', 'Un año, 52 domingos')}</h1>
+    <p class="lead">
+      {t(
+        'Every Sunday of 2027 I publish what I built that week, the number it gave and what failed.',
+        'Cada domingo de 2027 publico qué armé en la semana, qué número dio y qué falló.',
+      )}
+    </p>
+    <div class="sun" data-skip>
+      <p class="sm" id="sd" aria-live="polite">
+        {t('Sunday, ', 'Domingo ')}
+        {sundayLabel(0, lang)}
+      </p>
+      <h2 id="stt">{t(...TOPICS[0])}</h2>
+      <div class="row">
+        <button class="act" id="pv">
+          {t('Previous', 'Anterior')}
+        </button>
+        <button class="act" id="nx">
+          {t('Next', 'Siguiente')}
+        </button>
+      </div>
+    </div>
+    <div class="yr">
+      <div>
+        <div class="tk" id="tk" data-skip>
+          {TOPICS.map((x, n) => (
+            <button
+              tabindex="-1"
+              data-n={n}
+              class={HARDWARE.includes(n) ? 'h' : undefined}
+              aria-pressed={n === 0 ? 'true' : 'false'}
+              aria-label={`${sundayLabel(n, lang)}: ${t(...x)}`}
+              data-date={sundayLabel(n, lang)}
+              data-topic={t(...x)}
+            ></button>
+          ))}
+        </div>
+        <h3>{t('A factory with agents', 'Una fábrica con agentes')}</h3>
+        <p>{t('January to March', 'Enero a marzo')}</p>
+      </div>
+      <div>
+        <h3>{t('AI for agriculture', 'IA para el campo')}</h3>
+        <p>{t('April to June', 'Abril a junio')}</p>
+      </div>
+      <div>
+        <h3>{t('Agents that act', 'Agentes que actúan')}</h3>
+        <p>{t('July to September', 'Julio a septiembre')}</p>
+      </div>
+      <div>
+        <h3>{t('From demo to production', 'De demo a producción')}</h3>
+        <p>{t('October to December', 'Octubre a diciembre')}</p>
+      </div>
+    </div>
+    <p class="sm" data-skip>
+      {t(
+        "Tap a bar to see that Sunday's topic. In red, the ones with hardware. Topics may change as I learn, and the next quarter's are added when it starts.",
+        'Tocá una barra para ver el tema de ese domingo. En rojo, los que tienen hardware. Los temas pueden cambiar con lo que aprenda, y los del próximo trimestre se suman cuando empiece.',
+      )}
+    </p>
+  </div>
+</div>
+<div class="band">
+  <div class="in stack">
+    <h2>{t('What every entry has', 'Qué trae cada entrega')}</h2>
+    <ol class="steps">
+      <li>
+        <h3>{t('The problem', 'El problema')}</h3>
+        <p>
+          {t(
+            'In a sentence a business owner understands.',
+            'En una frase que entienda el dueño de una empresa.',
+          )}
+        </p>
+      </li>
+      <li>
+        <h3>{t('What I built', 'Lo que armé')}</h3>
+        <p>{t('With a screenshot, a photo or a diagram.', 'Con una captura, una foto o un diagrama.')}</p>
+      </li>
+      <li>
+        <h3>{t('The number', 'El número')}</h3>
+        <p>{t('What I measured and what it gave.', 'Qué medí y cuánto dio.')}</p>
+      </li>
+      <li class="hot">
+        <h3>{t('What failed', 'Lo que falló')}</h3>
+        <p>{t("What didn't work and why.", 'Qué no anduvo y por qué.')}</p>
+      </li>
+      <li>
+        <h3>{t('The code', 'El código')}</h3>
+        <p>{t('The repository, so you can try it.', 'El repositorio, para que lo pruebes.')}</p>
+      </li>
+    </ol>
+    <p>
+      {t(
+        'Articles come out in English, with a short version in Spanish.',
+        'Los artículos salen en inglés, con una versión corta en español.',
+      )}
+    </p>
+  </div>
+</div>
+<div class="band t">
+  <div class="in stack">
+    <h2>{t('Topics, January to March', 'Temas de enero a marzo')}</h2>
+    <ul class="list">
+      {TOPICS.map((x, n) => (
+        <li>
+          <span class="st">{sundayLabel(n, lang)}</span>
+          <p>{t(...x)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

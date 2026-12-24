@@ -1,0 +1,134 @@
+---
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow-semi-condensed/600.css';
+import '@fontsource/barlow-semi-condensed/700.css';
+import '../styles/global.css';
+import { asset, helpers, markdownUrl, pageUrl, type Lang, type PageId } from '../lib/i18n';
+import { GITHUB, LINKEDIN, META, NAME, NAV } from '../data/site';
+
+interface Props {
+  page: PageId;
+  lang: Lang;
+}
+
+const { page, lang } = Astro.props;
+const { t, u } = helpers(lang);
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const title = page === 'home' ? t(...META.home.title) : `${t(...META[page].title)} | ${NAME}`;
+const description = t(...META[page].description);
+const abs = (path: string) => new URL(path, Astro.site).href;
+const url = abs(pageUrl(page, lang));
+const current = page === 'chaterp' ? 'projects' : page;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: NAME,
+  url: abs(pageUrl('home', 'en')),
+  jobTitle: 'Senior AI Delivery Lead',
+  description: META.home.description[0],
+  worksFor: { '@type': 'Organization', name: 'Marvik' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Córdoba', addressCountry: 'AR' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Tecnológica Nacional, Córdoba' },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: 'Claude Certified Developer: Foundations',
+  },
+  knowsLanguage: ['es', 'en', 'pt'],
+  knowsAbout: [
+    'Generative AI',
+    'AI agents',
+    'Evaluation of AI systems',
+    'Product management',
+    'Industrial automation',
+    'ERP for SMEs',
+  ],
+  sameAs: [LINKEDIN, GITHUB],
+};
+---
+
+<!doctype html>
+<html lang={t('en', 'es-AR')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="en" href={abs(pageUrl(page, 'en'))} />
+    <link rel="alternate" hreflang="es" href={abs(pageUrl(page, 'es'))} />
+    <link rel="alternate" hreflang="x-default" href={abs(pageUrl(page, 'en'))} />
+    <link rel="alternate" type="text/markdown" href={markdownUrl(page, lang)} />
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    <link rel="sitemap" href={asset('sitemap-index.xml')} />
+    <meta name="theme-color" content="#ffc81e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content={t('en_US', 'es_AR')} />
+    <meta property="og:image" content={abs(asset(`og-${lang}.png`))} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <header>
+      <div class="in">
+        <a class="name" href={u('home')}>
+          {NAME}
+        </a>
+        <nav aria-label={t('Sections', 'Secciones')}>
+          {NAV.map(([id, label]) => (
+            <a href={u(id)} aria-current={id === current ? 'page' : undefined}>
+              {t(...label)}
+            </a>
+          ))}
+        </nav>
+        <a
+          class="lg"
+          href={pageUrl(page, other)}
+          hreflang={other}
+          aria-label={t('Ver en español', 'View in English')}
+        >
+          {other.toUpperCase()}
+        </a>
+        <div class="sw" role="group" aria-label={t('View as', 'Ver como')}>
+          <button id="vp" aria-pressed="true">
+            {t('Person', 'Persona')}
+          </button>
+          <button id="va" aria-pressed="false">
+            {t('Agent', 'Agente')}
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content" data-page={page}>
+      <slot />
+    </main>
+    <section id="ag" class="band" data-src={markdownUrl(page, lang)} hidden>
+      <div class="in stack">
+        <div class="row">
+          <a id="url" href={markdownUrl(page, lang)}>
+            {markdownUrl(page, lang)}
+          </a>
+          <button id="cp">{t('Copy', 'Copiar')}</button>
+        </div>
+        <pre id="md"></pre>
+      </div>
+    </section>
+    <footer>
+      <div class="in">
+        <span>{NAME}, Córdoba, Argentina</span>
+        <span>
+          <a href={LINKEDIN}>LinkedIn</a>
+          <a href={GITHUB}>GitHub</a>
+        </span>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

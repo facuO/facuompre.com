@@ -1,0 +1,235 @@
+---
+import { helpers, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { t } = helpers(lang);
+---
+
+<div class="band y">
+  <div class="in hero">
+    <div class="stack">
+      <h1>{t("Labs: what I'm trying out", 'Labs: lo que estoy probando')}</h1>
+      <p class="lead">
+        {t(
+          'Projects of up to ten hours a week, open source when possible. Each one starts with a question.',
+          'Proyectos de hasta diez horas por semana, con código abierto cuando se puede. Cada uno empieza por una pregunta.',
+        )}
+      </p>
+      <p>
+        {t(
+          'This monitor is the first with hardware. A clamp measures the current of a machine and a board logs when it runs and when it stops.',
+          'Este monitor es el primero con hardware. Una pinza mide la corriente de una máquina y una placa anota cuándo trabaja y cuándo está parada.',
+        )}
+      </p>
+    </div>
+    <div class="pic">
+      <svg
+        viewBox="0 0 620 340"
+        role="img"
+        aria-label={t(
+          'Drawing of the machine monitor: a clamp measures the current in a cable and an ESP32 board logs when the machine is running and when it is stopped',
+          'Dibujo del monitor de máquina: una pinza mide la corriente de un cable y una placa ESP32 registra cuándo la máquina trabaja y cuándo está parada',
+        )}
+      >
+        <path d="M400 0v150" stroke="#3c3b38" stroke-width="16" />
+        <path d="M396 0v150" stroke="#77756e" stroke-width="3" />
+        <path
+          d="M352 100c-40 0-10 -40 -50-40"
+          fill="none"
+          stroke="#161615"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+        <rect x="350" y="42" width="100" height="86" rx="16" fill="#2f64b5" />
+        <path d="M350 84h100v28a16 16 0 0 1-16 16h-68a16 16 0 0 1-16-16z" fill="#234c8c" />
+        <rect x="379" y="62" width="42" height="44" rx="8" fill="#ffc81e" />
+        <path d="M400 58v52" stroke="#3c3b38" stroke-width="16" />
+        <path d="M350 84h29M421 84h29" stroke="#161615" stroke-width="3" />
+        <text x="466" y="80" font-family="Barlow,sans-serif" font-weight="600" font-size="19" fill="#161615">
+          {t('Current', 'Pinza de')}
+        </text>
+        <text x="466" y="103" font-family="Barlow,sans-serif" font-weight="600" font-size="19" fill="#161615">
+          {t('clamp', 'corriente')}
+        </text>
+        <rect x="46" y="22" width="258" height="130" rx="8" fill="#d9a300" transform="translate(0 8)" />
+        <rect x="46" y="22" width="258" height="130" rx="8" fill="#161615" />
+        <rect x="66" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="83" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="100" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="117" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="134" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="151" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="168" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="185" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="202" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="219" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="236" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="253" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="270" y="27" width="8" height="10" fill="#e8c65a" />
+        <rect x="66" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="83" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="100" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="117" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="134" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="151" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="168" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="185" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="202" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="219" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="236" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="253" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="270" y="137" width="8" height="10" fill="#e8c65a" />
+        <rect x="62" y="50" width="104" height="74" rx="3" fill="#c6c8c6" />
+        <path d="M62 50h104v16H62z" fill="#e9eae8" />
+        <text
+          x="114"
+          y="102"
+          text-anchor="middle"
+          font-family="Barlow Semi Condensed,sans-serif"
+          font-weight="700"
+          font-size="22"
+          fill="#161615"
+        >
+          ESP32
+        </text>
+        <path d="M180 58h10v12h10V58h10v12h10V58h10" fill="none" stroke="#e8c65a" stroke-width="4" />
+        <rect x="184" y="92" width="30" height="26" rx="2" fill="#3c3b38" />
+        <circle cx="240" cy="104" r="6" fill="#f4544a" />
+        <rect x="276" y="68" width="38" height="38" rx="4" fill="#d5d6d4" />
+        <rect x="20" y="186" width="580" height="146" rx="10" fill="#fff" />
+        <path
+          d="M44 290h60v-58h110v58h44v-58h150v58h70v-58h74v58h26"
+          fill="none"
+          stroke="#cf1f1a"
+          stroke-width="6"
+          stroke-linejoin="round"
+        />
+        <text
+          x="159"
+          y="222"
+          text-anchor="middle"
+          font-family="Barlow,sans-serif"
+          font-weight="600"
+          font-size="19"
+          fill="#161615"
+        >
+          {t('Running', 'Trabaja')}
+        </text>
+        <text
+          x="333"
+          y="222"
+          text-anchor="middle"
+          font-family="Barlow,sans-serif"
+          font-weight="600"
+          font-size="19"
+          fill="#161615"
+        >
+          {t('Running', 'Trabaja')}
+        </text>
+        <text
+          x="443"
+          y="318"
+          text-anchor="middle"
+          font-family="Barlow,sans-serif"
+          font-weight="600"
+          font-size="19"
+          fill="#161615"
+        >
+          {t('Stopped', 'Parada')}
+        </text>
+        <text
+          x="236"
+          y="318"
+          text-anchor="middle"
+          font-family="Barlow,sans-serif"
+          font-weight="600"
+          font-size="19"
+          fill="#161615"
+        >
+          {t('Stopped', 'Parada')}
+        </text>
+      </svg>
+    </div>
+  </div>
+</div>
+<div class="band">
+  <div class="in two">
+    <h2>{t('This site is an experiment too', 'Este sitio también es un experimento')}</h2>
+    <div class="stack">
+      <p class="lead">
+        {t(
+          'How do you make a website that an agent understands as well as a person does?',
+          '¿Cómo se hace una web que un agente entienda tan bien como una persona?',
+        )}
+      </p>
+      <p>
+        {t(
+          'Press “Agent” at the top: every page has a clean text version, with no menus or decoration.',
+          'Tocá “Agente” arriba: cada página tiene su versión en texto limpio, sin menús ni adornos.',
+        )}
+      </p>
+    </div>
+  </div>
+</div>
+<div class="band t">
+  <div class="in stack">
+    <h2>{t('In 2027', 'En 2027')}</h2>
+    <ul class="list">
+      <li>
+        <div>
+          <h3>{t('Machine monitor', 'Monitor de máquina')}</h3>
+          <span class="st">{t('January to March, ESP32', 'Enero a marzo, ESP32')}</span>
+        </div>
+        <p>
+          {t(
+            'How many hours does a machine really run, and how many did we think?',
+            '¿Cuántas horas trabaja de verdad una máquina, y cuántas creíamos?',
+          )}
+        </p>
+      </li>
+      <li>
+        <div>
+          <h3>{t('Paperwork from the field', 'Papeles del campo')}</h3>
+          <span class="st">{t('April to June, ESP32 station', 'Abril a junio, estación con ESP32')}</span>
+        </div>
+        <p>
+          {t(
+            'Can you trust an agent that reads soil tests?',
+            '¿Se puede confiar en un agente que lee análisis de suelo?',
+          )}
+        </p>
+      </li>
+      <li>
+        <div>
+          <h3>{t('A button that authorises', 'Un botón que autoriza')}</h3>
+          <span class="st">{t('July to September, Raspberry Pi', 'Julio a septiembre, Raspberry Pi')}</span>
+        </div>
+        <p>
+          {t(
+            'How do I let an agent do real things without breaking anything?',
+            '¿Cómo dejo que un agente haga cosas reales sin que rompa nada?',
+          )}
+        </p>
+      </li>
+      <li>
+        <div>
+          <h3>{t('Edge versus cloud', 'Borde contra nube')}</h3>
+          <span class="st">{t('October to December', 'Octubre a diciembre')}</span>
+        </div>
+        <p>
+          {t(
+            'What does it cost to run an agent, and where should it run?',
+            '¿Cuánto cuesta operar un agente, y dónde conviene correrlo?',
+          )}
+        </p>
+      </li>
+    </ul>
+    <p>
+      <a href="https://github.com/facuO">{t('The code, on GitHub', 'El código, en GitHub')}</a>
+    </p>
+  </div>
+</div>

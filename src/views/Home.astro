@@ -1,0 +1,371 @@
+---
+import { helpers, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { t, u } = helpers(lang);
+---
+
+<div class="band y">
+  <div class="in hero">
+    <div class="stack">
+      <h1>
+        {t(
+          'I take AI to production, from the code to the business',
+          'Llevo IA a producción, del código al negocio',
+        )}
+      </h1>
+      <p class="lead">
+        {t(
+          "I'm Facundo Ompre. I lead generative AI and machine learning projects for enterprise clients in the US and Latin America, from scope to live traffic, and I build my own AI products. Behind that are more than 15 years across electronics, software and product.",
+          'Soy Facundo Ompre. Lidero proyectos de IA generativa y machine learning para grandes empresas de EE.UU. y Latinoamérica, del alcance al tráfico real, y construyo mis propios productos con IA. Detrás hay más de 15 años entre electrónica, software y producto.',
+        )}
+      </p>
+      <div class="row">
+        <a class="btn" href={u('career')}>
+          {t('See my work', 'Ver mi trabajo')}
+        </a>
+        <a href={u('contact')}>{t('Write to me', 'Escribime')}</a>
+      </div>
+    </div>
+    <div class="rack" data-skip>
+      <div class="scr" aria-live="polite">
+        <div data-s="0">
+          <p class="sm">
+            {t('Today', 'Hoy')}, {t('Senior AI Delivery Lead, Marvik', 'Senior AI Delivery Lead, Marvik')}
+          </p>
+          <h2>{t('I take generative AI to production', 'Llevo IA generativa a producción')}</h2>
+          <p>
+            {t(
+              'For enterprise clients in the US and Latin America, from scope to live traffic.',
+              'Para grandes empresas de EE.UU. y Latinoamérica, del alcance al tráfico real.',
+            )}
+          </p>
+        </div>
+        <div data-s="1" hidden>
+          <p class="sm">2022, Halo Media</p>
+          <h2>
+            {t('I ran a portfolio of software projects', 'Dirigí una cartera de proyectos de software')}
+          </h2>
+          <p>
+            {t(
+              'Revenue, margin, staffing and product direction for US clients.',
+              'Facturación, margen, equipos y dirección de producto para clientes de EE.UU.',
+            )}
+          </p>
+        </div>
+        <div data-s="2" hidden>
+          <p class="sm">2018, {t('Globant, for Rockwell Automation', 'Globant, para Rockwell Automation')}</p>
+          <h2>
+            {t(
+              'I shaped an industrial automation platform',
+              'Di forma a una plataforma de automatización industrial',
+            )}
+          </h2>
+          <p>
+            {t(
+              'Product manager on FactoryTalk Design Studio, from the founding teams.',
+              'Product manager en FactoryTalk Design Studio, desde los equipos fundadores.',
+            )}
+          </p>
+        </div>
+        <div data-s="3" hidden>
+          <p class="sm">2017, MercadoLibre</p>
+          <h2>{t('I wrote backend for shipping and tax', 'Programé el backend de envíos e impuestos')}</h2>
+          <p>
+            {t(
+              'At Mercado Envíos, and then on tax management for sellers in Brazil.',
+              'En Mercado Envíos, y después en la gestión fiscal de los vendedores de Brasil.',
+            )}
+          </p>
+        </div>
+        <div data-s="4" hidden>
+          <p class="sm">2011, {t('Co-founder and CEO, Magnis', 'Cofundador y CEO, Magnis')}</p>
+          <h2>{t('I founded an engineering company', 'Fundé una empresa de ingeniería')}</h2>
+          <p>
+            {t(
+              "Five years building measurement and test systems. Clients included Argentina's space agency, CONAE.",
+              'Cinco años haciendo sistemas de medición y ensayo. Entre los clientes, la agencia espacial CONAE.',
+            )}
+          </p>
+        </div>
+        <div data-s="5" hidden>
+          <p class="sm">2010, {t('Research, UTN', 'Investigación, UTN')}</p>
+          <h2>{t('I built a machine tool', 'Construí una máquina herramienta')}</h2>
+          <p>
+            {t(
+              'The first computer-controlled one at the CUDAR research center.',
+              'La primera controlada por computadora del centro de investigación CUDAR.',
+            )}
+          </p>
+        </div>
+      </div>
+      <div class="rail" id="rail" role="group" aria-label={t('Career', 'Recorrido')}>
+        <button data-i="0" aria-pressed="true">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="12" y="12" width="24" height="24" rx="3" />
+            <path d="M20 20h8v8h-8zM18 12V5M30 12V5M18 43v-7M30 43v-7M12 18H5M12 30H5M43 18h-7M43 30h-7" />
+          </svg>
+          <i></i>
+          {t('Today', 'Hoy')}
+        </button>
+        <button data-i="1" aria-pressed="false">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M6 42h36M12 42V28M22 42V20M32 42V10M8 18l12-9 8 4 12-9" />
+          </svg>
+          <i></i>2022
+        </button>
+        <button data-i="2" aria-pressed="false">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M8 6v36M40 6v36M8 14h10M24 14h16M18 8v12M24 8v12M8 32h9M31 32h9" />
+            <circle cx="24" cy="32" r="7" />
+          </svg>
+          <i></i>2018
+        </button>
+        <button data-i="3" aria-pressed="false">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M4 14h22v20H4zM26 20h10l8 8v6H26z" />
+            <circle cx="13" cy="36" r="4" />
+            <circle cx="35" cy="36" r="4" />
+          </svg>
+          <i></i>2017
+        </button>
+        <button data-i="4" aria-pressed="false">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M6 34a18 18 0 1 1 36 0z" />
+            <path d="M24 34l8-12M12 28l3 2M24 16v4" />
+          </svg>
+          <i></i>2011
+        </button>
+        <button data-i="5" aria-pressed="false">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M8 40h32M12 40V8h24v10M28 18v8M22 12h14M22 32h16" />
+            <path d="M25 26h6l-3 5z" />
+          </svg>
+          <i></i>2010
+        </button>
+      </div>
+      <p class="say">
+        {t(
+          'Today first. Tap a module to go back in time.',
+          'Primero, hoy. Tocá un módulo para ir hacia atrás.',
+        )}
+      </p>
+    </div>
+  </div>
+</div>
+<div class="band">
+  <div class="in stack">
+    <h2>{t('My work with AI today', 'Mi trabajo con IA hoy')}</h2>
+    <div class="four">
+      <div>
+        <h3>{t('In production, at scale', 'En producción y a escala')}</h3>
+        <p>
+          {t(
+            'I took generative AI services live for a large marketplace, one of them to all the traffic of a country.',
+            'Puse en marcha servicios de IA generativa para un marketplace grande, uno de ellos en todo el tráfico de un país.',
+          )}
+        </p>
+      </div>
+      <div>
+        <h3>{t('From research to business', 'De la investigación al negocio')}</h3>
+        <p>
+          {t(
+            "I led a proof of concept with a brain-encoding model from Meta's research lab on a video catalog, and turned the results into business metrics.",
+            'Lideré una prueba de concepto con un modelo de codificación cerebral del laboratorio de Meta sobre un catálogo de video, y llevé los resultados a métricas del negocio.',
+          )}
+        </p>
+      </div>
+      <div>
+        <h3>{t('Generated content', 'Contenido generado')}</h3>
+        <p>
+          {t(
+            'I drive a platform that creates product photos, looks and video with generative AI.',
+            'Impulso una plataforma que crea fotos de producto, looks y video con IA generativa.',
+          )}
+        </p>
+      </div>
+      <div>
+        <h3>{t('Agents that operate', 'Agentes que operan')}</h3>
+        <p>
+          {t(
+            'I build my own: an ERP with about 200 tools for AI agents, and an assistant that works over WhatsApp.',
+            'Construyo los míos: un ERP con unas 200 herramientas para agentes de IA, y un asistente que trabaja por WhatsApp.',
+          )}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="band">
+  <div class="in two">
+    <h2>
+      {t(
+        'My focus: knowing whether an AI system can be trusted',
+        'Mi foco: saber si se puede confiar en un sistema de IA',
+      )}
+    </h2>
+    <div class="stack">
+      <p class="lead">
+        {t(
+          "An agent can answer the same question in two different ways. That's why I care as much about how it is evaluated as about how it is built: what it gets right, where it fails and when it should ask a person.",
+          'Un agente puede contestar la misma pregunta de dos formas distintas. Por eso me importa tanto cómo se lo evalúa como cómo se lo construye: qué acierta, dónde falla y cuándo tiene que preguntarle a una persona.',
+        )}
+      </p>
+      <p>
+        {t(
+          "I'm a Claude Certified Developer (Foundations, 2026) and I work with the Claude API, Claude Code and MCP.",
+          'Soy Claude Certified Developer (Foundations, 2026) y trabajo con la API de Claude, Claude Code y MCP.',
+        )}
+      </p>
+    </div>
+  </div>
+</div>
+<div class="band t">
+  <div class="in stack">
+    <h2>{t('What I am building now', 'Lo que estoy construyendo')}</h2>
+    <div class="tiles">
+      <a href={u('projects')} class="w" style="--c:#b81713">
+        <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path d="M196 24h22l5 126h-32z" fill="#8f100d" />
+          <path d="M30 150V88l52-30v30l52-30v30l52-30v92z" fill="#fff" />
+          <path d="M186 58v92h64V84z" fill="#e4d6d3" />
+          <g fill="#161615">
+            <path d="M48 106h26v18H48zM92 106h26v18H92zM136 106h26v44h-26z" />
+          </g>
+        </svg>
+        <div>
+          <h3>{t('Projects', 'Proyectos')}</h3>
+          <p>
+            {t('ERPyme, ChatERP and an app for ceramicists.', 'ERPyme, ChatERP y una app para ceramistas.')}
+          </p>
+        </div>
+      </a>
+      <a href={u('chaterp')} style="--c:#ffc81e">
+        <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="28" y="24" width="150" height="40" rx="10" fill="#fff" />
+          <path d="M44 40h104M44 50h70" stroke="#161615" stroke-width="4" stroke-linecap="round" />
+          <rect x="172" y="76" width="80" height="34" rx="10" fill="#161615" />
+          <path
+            d="M190 93l8 8 16-17"
+            fill="none"
+            stroke="#fff"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect x="28" y="120" width="120" height="40" rx="10" fill="#fff" />
+        </svg>
+        <div>
+          <h3>ChatERP</h3>
+          <p>
+            {t(
+              "A management team of AI agents in an owner's WhatsApp.",
+              'Un equipo de gerencia con agentes de IA, en el WhatsApp del dueño.',
+            )}
+          </p>
+        </div>
+      </a>
+      <a href={u('labs')} class="w" style="--c:#161615">
+        <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path
+            d="M0 45h70M0 75h70M0 105h70M210 45h70M210 75h70M210 105h70"
+            stroke="#ffc81e"
+            stroke-width="6"
+          />
+          <rect x="70" y="18" width="140" height="114" rx="10" fill="#3c3b38" />
+          <rect x="96" y="42" width="88" height="66" rx="4" fill="#d5d6d4" />
+          <path d="M96 42h88v14H96z" fill="#f3f3f1" />
+          <circle cx="196" cy="118" r="5" fill="#f4544a" />
+        </svg>
+        <div>
+          <h3>Labs</h3>
+          <p>
+            {t(
+              'Experiments with software and hardware, each with a question.',
+              'Experimentos con software y hardware, cada uno con su pregunta.',
+            )}
+          </p>
+        </div>
+      </a>
+      <a href={u('journal')} style="--c:#d5d6d4">
+        <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <rect x="22" y="106" width="13" height="44" fill="#161615" />
+          <rect x="40" y="92" width="13" height="58" fill="#161615" />
+          <rect x="59" y="100" width="13" height="50" fill="#161615" />
+          <rect x="78" y="78" width="13" height="72" fill="#161615" />
+          <rect x="96" y="86" width="13" height="64" fill="#161615" />
+          <rect x="114" y="70" width="13" height="80" fill="#161615" />
+          <rect x="133" y="76" width="13" height="74" fill="#161615" />
+          <rect x="152" y="46" width="13" height="104" fill="#cf1f1a" />
+          <rect x="170" y="38" width="13" height="112" fill="#cf1f1a" />
+          <rect x="188" y="62" width="13" height="88" fill="#161615" />
+          <rect x="207" y="54" width="13" height="96" fill="#161615" />
+          <rect x="226" y="48" width="13" height="102" fill="#161615" />
+          <rect x="244" y="32" width="13" height="118" fill="#161615" />
+        </svg>
+        <div>
+          <h3>{t('Journal', 'Diario')}</h3>
+          <p>
+            {t(
+              'What I built each week of 2027, including what failed.',
+              'Lo que armé cada semana de 2027, incluido lo que falló.',
+            )}
+          </p>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="band">
+  <div class="in stack">
+    <h2>{t('What I bring to a team', 'Qué aporto a un equipo')}</h2>
+    <div class="four">
+      <div>
+        <h3>{t('I build, not just direct', 'Construyo, no solo dirijo')}</h3>
+        <p>
+          {t(
+            'I design the architecture and write the code of my own products, with AI-assisted workflows.',
+            'Diseño la arquitectura y escribo el código de mis productos, con flujos asistidos por IA.',
+          )}
+        </p>
+      </div>
+      <div>
+        <h3>{t('I translate', 'Traduzco')}</h3>
+        <p>
+          {t(
+            'I turn model results into metrics leadership understands, and business needs into systems that work.',
+            'Llevo los resultados de un modelo a métricas que entiende un directorio, y lo que necesita el negocio a sistemas que funcionan.',
+          )}
+        </p>
+      </div>
+      <div>
+        <h3>{t('I own outcomes', 'Me hago cargo del resultado')}</h3>
+        <p>
+          {t(
+            "I ran a company's P&L as CEO, and the revenue and margin of project portfolios.",
+            'Manejé los números de una empresa como CEO, y la facturación y el margen de carteras de proyectos.',
+          )}
+        </p>
+      </div>
+      <div>
+        <h3>{t('I see the whole system', 'Veo el sistema completo')}</h3>
+        <p>
+          {t(
+            'From test benches and industrial machines to cloud platforms and AI services in production.',
+            'De bancos de ensayo y máquinas industriales a plataformas en la nube y servicios de IA en producción.',
+          )}
+        </p>
+      </div>
+    </div>
+    <p>
+      {t(
+        'I speak Spanish, English (C1) and basic Portuguese. Off the clock: Brazilian jiu-jitsu, teaching, robotics and AI for agriculture.',
+        'Hablo español, inglés (C1) y portugués básico. Fuera del trabajo: jiu-jitsu brasileño, docencia, robótica e IA para el agro.',
+      )}
+    </p>
+  </div>
+</div>

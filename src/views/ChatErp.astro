@@ -1,0 +1,264 @@
+---
+import { helpers, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { t, u } = helpers(lang);
+---
+
+<div class="band y">
+  <div class="in hero">
+    <div class="stack">
+      <h1>
+        {t(
+          'ChatERP: a management team that lives in WhatsApp',
+          'ChatERP: un equipo de gerencia que vive en WhatsApp',
+        )}
+      </h1>
+      <p class="lead">
+        {t(
+          "AI agents connected to an SME's system, spreadsheets, Mercado Libre and online store. They flag what matters, propose what to do and wait for the owner's yes.",
+          'Agentes de IA conectados al sistema de una pyme, sus planillas, Mercado Libre y su tienda. Avisan lo que importa, proponen qué hacer y esperan el sí del dueño.',
+        )}
+      </p>
+      <p>
+        <a class="btn" href={u('contact')}>
+          {t('Ask for a demo', 'Pedir una demo')}
+        </a>
+      </p>
+    </div>
+    <div class="panel" data-skip>
+      <button class="stop" id="stop" aria-pressed="false" aria-label={t('Stop all', 'Pará todo')}>
+        <svg viewBox="0 0 160 190" aria-hidden="true">
+          <defs>
+            <radialGradient id="g" cx=".36" cy=".3" r=".8">
+              <stop offset="0" stop-color="#f4544a" />
+              <stop offset=".55" stop-color="#cf1f1a" />
+              <stop offset="1" stop-color="#8f100d" />
+            </radialGradient>
+            <path id="arc" d="M80 80m-63 0a63 63 0 0 0 126 0" />
+          </defs>
+          <rect
+            x="2"
+            y="2"
+            width="156"
+            height="186"
+            rx="12"
+            fill="#ffc81e"
+            stroke="#b98a00"
+            stroke-width="2"
+          />
+          <g fill="#8b8d8b">
+            <circle cx="15" cy="15" r="5" />
+            <circle cx="145" cy="15" r="5" />
+            <circle cx="15" cy="175" r="5" />
+            <circle cx="145" cy="175" r="5" />
+          </g>
+          <circle cx="80" cy="84" r="62" fill="#b98a00" opacity=".55" />
+          <circle cx="80" cy="80" r="58" fill="#3a3a38" />
+          <g class="cap">
+            <circle cx="80" cy="80" r="51" fill="url(#g)" />
+            <circle cx="80" cy="80" r="37" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" />
+            <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+              <path d="M62 66a23 23 0 0 1 32-4" />
+              <path d="M98 94a23 23 0 0 1-32 4" />
+            </g>
+            <path d="M91 54l9 11-14 2zM69 106l-9-11 14-2z" fill="#fff" />
+          </g>
+          <text
+            id="lab"
+            x="80"
+            y="170"
+            text-anchor="middle"
+            font-family="Barlow Semi Condensed,Arial Narrow,sans-serif"
+            font-weight="700"
+            font-size="22"
+            fill="#161615"
+          >
+            {t('Stop all', 'Pará todo')}
+          </text>
+        </svg>
+      </button>
+      <ul class="ag" id="feed" aria-live="polite"></ul>
+      <p class="say">
+        {t(
+          'Press the red button, undo a decision or approve one. Simulation with a fictional company: today the agents analyse and propose, and deciding on their own within limits is in development.',
+          'Tocá el botón rojo, deshacé una decisión o aprobá otra. Simulación con una empresa ficticia: hoy los agentes analizan y proponen, y decidir solos dentro de límites está en construcción.',
+        )}
+      </p>
+    </div>
+  </div>
+</div>
+<div class="band">
+  <div class="in two">
+    <div class="stack">
+      <h2>{t('Everything happens in a chat', 'Todo pasa en un chat')}</h2>
+      <p>
+        {t(
+          'The owner reads, answers yes or stops everything, from the phone and in plain words.',
+          'El dueño lee, contesta que sí o frena todo, desde el teléfono y con palabras comunes.',
+        )}
+      </p>
+    </div>
+    <div class="chat">
+      <header>
+        ChatERP
+        <small>
+          {t(
+            'How it will work. Example with a fictional company',
+            'Así va a funcionar. Ejemplo con una empresa ficticia',
+          )}
+        </small>
+      </header>
+      <div>
+        <p>
+          {t(
+            'Good morning. With the payments on file, cash goes negative on Thursday.',
+            'Buen día. Con los pagos cargados, el jueves la caja queda en rojo.',
+          )}
+        </p>
+        <p>
+          {t(
+            'Proposal 14: move the packaging purchase to Monday. There is stock for 12 days. Shall I?',
+            'Propuesta 14: pasar al lunes la compra de cajas de embalaje. Hay stock para 12 días. ¿La paso?',
+          )}
+        </p>
+        <p class="me">{t('Yes 14', 'Sí 14')}</p>
+        <p>
+          {t(
+            'Done. The purchase moved to Monday and the week closes in the black.',
+            'Listo. La compra pasó al lunes y la caja de la semana queda en positivo.',
+          )}
+        </p>
+        <p class="me">{t('Stop everything', 'Pará todo')}</p>
+        <p>{t('Stopped. From now on I only propose.', 'Frenado. Desde ahora solo propongo.')}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="band">
+  <div class="in stack">
+    <h2>{t('Autonomy grows with trust', 'La autonomía crece con la confianza')}</h2>
+    <p>
+      {t(
+        'Every task starts low and moves up when the agent gets it right and the owner allows it.',
+        'Cada tarea arranca abajo y sube de nivel cuando el agente acierta y el dueño lo autoriza.',
+      )}
+    </p>
+    <ol class="lev">
+      <li class="now">
+        <span>{t('Today', 'Hoy')}</span>
+        <h3>{t('Informs', 'Informa')}</h3>
+        <p>{t('Says what is going on.', 'Cuenta qué está pasando.')}</p>
+      </li>
+      <li class="now">
+        <span>{t('Today', 'Hoy')}</span>
+        <h3>{t('Proposes', 'Propone')}</h3>
+        <p>{t('Brings a concrete action and its reason.', 'Trae una acción concreta y su motivo.')}</p>
+      </li>
+      <li>
+        <span>{t('In development', 'En construcción')}</span>
+        <h3>{t('Acts on a yes', 'Ejecuta con un sí')}</h3>
+        <p>{t('Does what was approved.', 'Hace lo que se aprobó.')}</p>
+      </li>
+      <li>
+        <span>{t('In development', 'En construcción')}</span>
+        <h3>{t('Decides within limits', 'Decide con límites')}</h3>
+        <p>
+          {t(
+            'Acts alone on small, reversible things, and reports.',
+            'Actúa solo en lo chico y reversible, y avisa.',
+          )}
+        </p>
+      </li>
+    </ol>
+  </div>
+</div>
+<div class="band t">
+  <div class="in two">
+    <div class="stack">
+      <h2>{t('The brakes come first', 'Los frenos vienen primero')}</h2>
+      <p>
+        {t(
+          'The rules it is designed around, so that delegating is not a leap of faith.',
+          'Las reglas con las que está diseñado, para que delegar no sea un salto de fe.',
+        )}
+      </p>
+    </div>
+    <ul class="list">
+      <li>
+        <h3>{t('Money never moves on its own', 'La plata no se mueve sola')}</h3>
+        <p>
+          {t(
+            'Every payment needs approval and is signed by a person.',
+            'Todo pago lleva aprobación y lo firma una persona.',
+          )}
+        </p>
+      </li>
+      <li>
+        <h3>{t('“Stop everything”', '“Pará todo”')}</h3>
+        <p>
+          {t(
+            'One message and the agents go back to proposing.',
+            'Un mensaje y los agentes vuelven a proponer.',
+          )}
+        </p>
+      </li>
+      <li>
+        <h3>{t('“Undo”', '“Deshacé”')}</h3>
+        <p>
+          {t(
+            'What an agent does alone can be reverted for 24 hours, except what has no way back.',
+            'Lo que un agente hace solo se puede revertir durante 24 horas, salvo lo que no tiene vuelta atrás.',
+          )}
+        </p>
+      </li>
+      <li>
+        <h3>{t('When in doubt, it asks', 'Con la duda, pregunta')}</h3>
+        <p>
+          {t(
+            'If data is missing or two sources disagree, it does not act.',
+            'Si falta un dato o dos fuentes no coinciden, no actúa.',
+          )}
+        </p>
+      </li>
+    </ul>
+  </div>
+</div>
+<div class="band">
+  <div class="in stack">
+    <h2>{t('How I work with a company', 'Cómo trabajo con una empresa')}</h2>
+    <ul class="list">
+      <li>
+        <h3>{t('Assessment', 'Relevamiento')}</h3>
+        <p>
+          {t(
+            'I look at how the company runs today and where time and money go.',
+            'Miro cómo funciona hoy la empresa y dónde se van el tiempo y la plata.',
+          )}
+        </p>
+      </li>
+      <li>
+        <h3>{t('Implementation', 'Implementación')}</h3>
+        <p>
+          {t(
+            'I connect the agents to its processes, starting with finance and one more area.',
+            'Conecto los agentes a sus procesos, empezando por finanzas y un área más.',
+          )}
+        </p>
+      </li>
+      <li>
+        <h3>{t('Follow-up', 'Acompañamiento')}</h3>
+        <p>
+          {t(
+            'I adjust the agents month by month as the business changes.',
+            'Ajusto los agentes mes a mes, a medida que cambia el negocio.',
+          )}
+        </p>
+      </li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+---
+import { helpers, type Lang } from '../lib/i18n';
+import { SUBJECTS } from '../data/contact';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { t } = helpers(lang);
+---
+
+<div class="band y">
+  <div class="in hero">
+    <div class="stack">
+      <h1>{t("Let's talk", 'Hablemos')}</h1>
+      <p class="lead">
+        {t(
+          'About a role, a project, a talk or an idea. I work remotely from Córdoba, Argentina (GMT-3), in English or Spanish.',
+          'Por un rol, un proyecto, una charla o una idea. Trabajo en remoto desde Córdoba, Argentina (GMT-3), en español o en inglés.',
+        )}
+      </p>
+      <p data-skip>{t('What would you like to talk about?', '¿De qué te gustaría hablar?')}</p>
+      <div class="chips" id="ch" data-skip role="group" aria-label={t('Topics', 'Temas')}>
+        {SUBJECTS.map((x, i) => (
+          <button data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {t(...x)}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="stack">
+      <div class="msg" data-skip>
+        <p class="sm">{t('Your message, ready to paste', 'Tu mensaje, listo para pegar')}</p>
+        <p class="lead" id="ms" aria-live="polite"></p>
+        <div class="row">
+          <button class="act" id="mc">
+            {t('Copy message', 'Copiar mensaje')}
+          </button>
+        </div>
+      </div>
+      <p>
+        <a class="btn" href="https://www.linkedin.com/in/facundo-ompre/">
+          {t('Write to me on LinkedIn', 'Escribime por LinkedIn')}
+        </a>
+      </p>
+    </div>
+  </div>
+</div>

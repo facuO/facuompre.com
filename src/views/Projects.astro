@@ -1,0 +1,159 @@
+---
+import { helpers, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { t, u } = helpers(lang);
+---
+
+<div class="band y">
+  <div class="in hero">
+    <div class="stack">
+      <h1>{t('What I build on my own', 'Lo que construyo por mi cuenta')}</h1>
+      <p class="lead">
+        {t(
+          "I co-own a small factory in Córdoba that has been growing for eight years. It's where I learned what an SME really needs, and the first place where I deploy what I build.",
+          'Soy socio de una fábrica chica en Córdoba que crece hace ocho años. Ahí aprendí qué necesita de verdad una pyme, y es el primer lugar donde pongo a andar lo que construyo.',
+        )}
+      </p>
+    </div>
+    <div class="pic">
+      <svg
+        viewBox="0 0 620 330"
+        role="img"
+        aria-label={t(
+          'A factory connected to its three sales channels: Mercado Libre, its own store and wholesalers',
+          'Una fábrica conectada con sus tres canales de venta: Mercado Libre, tienda propia y mayoristas',
+        )}
+      >
+        <ellipse cx="180" cy="306" rx="190" ry="12" fill="#d9a300" />
+        <path d="M228 40h30l8 150h-46z" fill="#8f100d" />
+        <path d="M228 40h12l-4 150h-16z" fill="#cf1f1a" />
+        <path d="M224 34h38v14h-38z" fill="#161615" />
+        <path d="M20 304V160l66-44v44l66-44v44l66-44v188z" fill="#fff" />
+        <path d="M218 116l84 44v144h-84z" fill="#d5d6d4" />
+        <path d="M86 116v44l-66 0zM152 116v44H86zM218 116v44h-66z" fill="#3c3b38" />
+        <g fill="#161615">
+          <path d="M42 186h38v30H42zM102 186h38v30h-38zM162 186h38v30h-38zM240 208h40v96h-40z" />
+        </g>
+        <g fill="#ffc81e">
+          <path d="M46 190h30v22H46zM166 190h30v22h-30z" />
+        </g>
+        <path d="M240 226h40M240 244h40M240 262h40M240 280h40" stroke="#55534d" stroke-width="3" />
+        <path d="M60 304v-46h70v46" fill="#c6c8c6" />
+        <g fill="none" stroke="#161615" stroke-width="7" stroke-linejoin="round">
+          <path d="M302 256h44V66h50M302 256h44v-88h50M302 256h44v14h50" />
+        </g>
+        <g fill="#cf1f1a">
+          <circle cx="346" cy="256" r="11" />
+          <circle cx="346" cy="168" r="7" />
+        </g>
+        <g transform="translate(396 30)">
+          <rect width="204" height="72" rx="8" fill="#fff" />
+          <rect y="66" width="204" height="6" fill="#d9a300" />
+          <path
+            d="M20 26h32l-4 24H24zM28 26c0-14 16-14 16 0"
+            fill="none"
+            stroke="#161615"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+          <text x="70" y="43" font-family="Barlow,sans-serif" font-weight="600" font-size="19" fill="#161615">
+            Mercado Libre
+          </text>
+        </g>
+        <g transform="translate(396 132)">
+          <rect width="204" height="72" rx="8" fill="#fff" />
+          <rect y="66" width="204" height="6" fill="#d9a300" />
+          <path
+            d="M20 32l4-12h24l4 12zM23 32v20h26V32"
+            fill="none"
+            stroke="#161615"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+          <text x="70" y="43" font-family="Barlow,sans-serif" font-weight="600" font-size="19" fill="#161615">
+            {t('Own store', 'Tienda propia')}
+          </text>
+        </g>
+        <g transform="translate(396 234)">
+          <rect width="204" height="72" rx="8" fill="#fff" />
+          <rect y="66" width="204" height="6" fill="#d9a300" />
+          <path
+            d="M16 24h24v24H16zM40 32h10l7 8v8H40z"
+            fill="none"
+            stroke="#161615"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+          <circle cx="26" cy="50" r="5" fill="#161615" />
+          <circle cx="48" cy="50" r="5" fill="#161615" />
+          <text x="70" y="43" font-family="Barlow,sans-serif" font-weight="600" font-size="19" fill="#161615">
+            {t('Wholesalers', 'Mayoristas')}
+          </text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+<div class="band">
+  <div class="in stack">
+    <ul class="list">
+      <li>
+        <div>
+          <h3>ERPyme</h3>
+          <span class="st on">{t('Founder, since mid-2026', 'Fundador, desde mediados de 2026')}</span>
+        </div>
+        <div class="job">
+          <p>
+            {t(
+              'A financial and operations platform for Argentine SMEs: real P&L, pricing, cash flow, stock and invoicing. I designed and coded it from scratch, and it was first deployed at my own factory.',
+              'Una plataforma financiera y operativa para pymes argentinas: resultado real, precios, caja, stock y facturación. La diseñé y programé desde cero, y su primer despliegue fue en mi propia fábrica.',
+            )}
+          </p>
+          <p>
+            {t(
+              'It has about 200 tools across 25 business workflows, so an AI agent can operate it as well as a person.',
+              'Tiene unas 200 herramientas en 25 circuitos del negocio, para que la pueda operar un agente de IA además de una persona.',
+            )}
+          </p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>
+            <a href={u('chaterp')}>ChatERP</a>
+          </h3>
+          <span class="st on">{t('In development', 'En construcción')}</span>
+        </div>
+        <p>
+          {t(
+            "AI agents that watch an SME's cash, stock and production, and talk to the owner on WhatsApp. Today nothing is written to the system without a yes.",
+            'Agentes de IA que miran la caja, el stock y la producción de una pyme, y hablan con el dueño por WhatsApp. Hoy nada se escribe en el sistema sin un sí.',
+          )}
+        </p>
+      </li>
+      <li>
+        <div>
+          <h3>Alfarero</h3>
+          <span class="st">{t('Product lead', 'Líder de producto')}</span>
+        </div>
+        <p>
+          {t(
+            'A mobile app for ceramicists with a built-in marketplace. I defined the first version in 20 user stories.',
+            'Una app móvil para ceramistas con un marketplace integrado. Definí la primera versión en 20 historias de usuario.',
+          )}
+        </p>
+      </li>
+      <li>
+        <div>
+          <h3>{t("The factory's online store", 'La tienda online de la fábrica')}</h3>
+        </div>
+        <p>{t('The site where the factory sells direct.', 'El sitio donde la fábrica vende directo.')}</p>
+      </li>
+    </ul>
+  </div>
+</div>
