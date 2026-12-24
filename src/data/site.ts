@@ -18,8 +18,8 @@ export const META: Record<PageId, { title: Pair; description: Pair }> = {
   home: {
     title: ['Facundo Ompre: AI in production', 'Facundo Ompre: IA en producción'],
     description: [
-      'I lead generative AI and machine learning projects for enterprise clients, and I build my own AI products. Electronics engineer in Córdoba, Argentina.',
-      'Lidero proyectos de IA generativa y machine learning para grandes empresas, y construyo mis propios productos con IA. Ingeniero electrónico en Córdoba, Argentina.',
+      'I lead AI and machine learning projects for enterprise clients, and I build my own AI products. Electronics engineer in Córdoba, Argentina.',
+      'Lidero proyectos de IA y machine learning para grandes empresas, y construyo mis propios productos con IA. Ingeniero electrónico en Córdoba, Argentina.',
     ],
   },
   career: {
