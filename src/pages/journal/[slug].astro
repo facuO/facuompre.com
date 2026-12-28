@@ -1,0 +1,16 @@
+---
+import Site from '../../layouts/Site.astro';
+import Entry from '../../views/Entry.astro';
+import { journalEntries } from '../../lib/entries';
+
+export async function getStaticPaths() {
+  const entries = await journalEntries('en');
+  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<Site page="journal" lang="en" entry={entry}>
+  <Entry lang="en" entry={entry} />
+</Site>

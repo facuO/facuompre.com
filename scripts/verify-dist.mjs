@@ -14,7 +14,11 @@ const exists = (url) => {
 
 const files = (await readdir('dist', { recursive: true })).filter((f) => /\.(html|md)$/.test(f));
 const pages = files.filter((f) => f.endsWith('index.html'));
-if (pages.length !== 14) errors.push(`se esperaban 14 páginas y hay ${pages.length}`);
+if (pages.length < 14) errors.push(`se esperaban al menos 14 páginas y hay ${pages.length}`);
+for (const page of pages) {
+  const other = page.startsWith('es/') ? page.slice(3) : join('es', page);
+  if (!pages.includes(other)) errors.push(`${page}: falta la versión en el otro idioma`);
+}
 
 for (const file of files) {
   const text = await readFile(join('dist', file), 'utf8');

@@ -1,0 +1,34 @@
+---
+import { dateLabel, type journalEntries } from '../lib/entries';
+import { asset, helpers, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  entry: Awaited<ReturnType<typeof journalEntries>>[number];
+}
+
+const { lang, entry } = Astro.props;
+const { t, u } = helpers(lang);
+// Los enlaces internos se escriben desde la raíz (/chaterp/): acá suman el prefijo de publicación.
+const html = entry.entry.rendered!.html.replaceAll('href="/', `href="${asset('')}`);
+---
+
+<article>
+  <div class="band y">
+    <div class="in stack read">
+      <p class="sm">
+        <time datetime={entry.date.toISOString().slice(0, 10)}>{dateLabel(entry.date, lang)}</time>
+      </p>
+      <h1>{entry.title}</h1>
+      <p class="lead">{entry.description}</p>
+    </div>
+  </div>
+  <div class="band">
+    <div class="in read prose">
+      <Fragment set:html={html} />
+      <p class="back" data-skip>
+        <a href={u('journal')}>{t('All entries', 'Todas las entradas')}</a>
+      </p>
+    </div>
+  </div>
+</article>

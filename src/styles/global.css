@@ -891,3 +891,21 @@ header .in {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+.read > * {
+  max-width: 720px;
+}
+.prose h2 {
+  font-size: 28px;
+  margin: 40px 0 12px;
+}
+.prose h2:first-child {
+  margin-top: 0;
+}
+.prose p + p,
+.prose ul,
+.prose ol {
+  margin: 14px 0 0;
+}
+.prose .back {
+  margin-top: 40px;
+}

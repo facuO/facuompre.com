@@ -18,6 +18,7 @@ npm run format   # ordena el código
 ## Dónde está cada cosa
 
 - `src/views/`: el contenido de cada página. Cada texto va en los dos idiomas, uno al lado del otro: `t('English', 'Español')`.
+- `src/content/journal/`: las entradas del diario. Cada una es una carpeta con `en.md` y `es.md`; el nombre de la carpeta es la dirección.
 - `src/data/`: los datos que se repiten. `journal.ts` tiene los temas del diario, `site.ts` los títulos y descripciones.
 - `src/pages/`: las direcciones. Cada archivo une una vista con un idioma.
 - `src/scripts/site.ts`: lo interactivo.

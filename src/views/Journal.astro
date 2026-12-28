@@ -1,5 +1,6 @@
 ---
 import { helpers, type Lang } from '../lib/i18n';
+import { dateLabel, journalEntries } from '../lib/entries';
 import { TOPICS, HARDWARE, sundayLabel } from '../data/journal';
 
 interface Props {
@@ -7,7 +8,8 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const { t } = helpers(lang);
+const { t, u } = helpers(lang);
+const entries = await journalEntries(lang);
 ---
 
 <div class="band y">
@@ -71,6 +73,24 @@ const { t } = helpers(lang);
         'Tocá una barra para ver el tema de ese domingo. En rojo, los que tienen hardware. Los temas pueden cambiar con lo que aprenda, y los del próximo trimestre se suman cuando empiece.',
       )}
     </p>
+  </div>
+</div>
+<div class="band t">
+  <div class="in stack">
+    <h2>{t('Entries', 'Entradas')}</h2>
+    <ul class="list">
+      {entries.map((entry) => (
+        <li>
+          <div>
+            <h3>
+              <a href={`${u('journal')}${entry.slug}/`}>{entry.title}</a>
+            </h3>
+            <span class="st">{dateLabel(entry.date, lang)}</span>
+          </div>
+          <p>{entry.description}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </div>
 <div class="band">

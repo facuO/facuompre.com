@@ -50,6 +50,8 @@ export function toMarkdown(html) {
         blocks.push(`> ${classes.contains('me') ? (spanish ? 'Dueño' : 'Owner') : 'ChatERP'}: ${text}`);
       } else if (tag === 'P' && text) {
         blocks.push(text);
+      } else if (tag === 'LI' && text && !child.querySelector('p, h2, h3, span')) {
+        blocks.push(`- ${text}`);
       } else if (tag === 'SPAN' && text) {
         blocks.push(`*${text}*`);
       } else {

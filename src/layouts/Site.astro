@@ -11,15 +11,19 @@ import { GITHUB, LINKEDIN, META, NAME, NAV } from '../data/site';
 interface Props {
   page: PageId;
   lang: Lang;
+  /** Entrada del diario, cuando la página es una entrada y no la portada del diario. */
+  entry?: { slug: string; title: string; description: string; date: Date };
 }
 
-const { page, lang } = Astro.props;
+const { page, lang, entry } = Astro.props;
 const { t, u } = helpers(lang);
 const other: Lang = lang === 'es' ? 'en' : 'es';
-const title = page === 'home' ? t(...META.home.title) : `${t(...META[page].title)} | ${NAME}`;
-const description = t(...META[page].description);
+const link = (l: Lang) => pageUrl(page, l) + (entry ? `${entry.slug}/` : '');
+const markdown = entry ? link(lang).replace(/\/$/, '.md') : markdownUrl(page, lang);
+const title = page === 'home' ? t(...META.home.title) : `${entry?.title ?? t(...META[page].title)} | ${NAME}`;
+const description = entry?.description ?? t(...META[page].description);
 const abs = (path: string) => new URL(path, Astro.site).href;
-const url = abs(pageUrl(page, lang));
+const url = abs(link(lang));
 const current = page === 'chaterp' ? 'projects' : page;
 
 const person = {
@@ -47,6 +51,19 @@ const person = {
   ],
   sameAs: [LINKEDIN, GITHUB],
 };
+
+const structured = entry
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: entry.title,
+      description,
+      datePublished: entry.date.toISOString().slice(0, 10),
+      inLanguage: lang,
+      url,
+      author: { '@type': 'Person', name: NAME, url: person.url },
+    }
+  : person;
 ---
 
 <!doctype html>
@@ -57,21 +74,21 @@ const person = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
-    <link rel="alternate" hreflang="en" href={abs(pageUrl(page, 'en'))} />
-    <link rel="alternate" hreflang="es" href={abs(pageUrl(page, 'es'))} />
-    <link rel="alternate" hreflang="x-default" href={abs(pageUrl(page, 'en'))} />
-    <link rel="alternate" type="text/markdown" href={markdownUrl(page, lang)} />
+    <link rel="alternate" hreflang="en" href={abs(link('en'))} />
+    <link rel="alternate" hreflang="es" href={abs(link('es'))} />
+    <link rel="alternate" hreflang="x-default" href={abs(link('en'))} />
+    <link rel="alternate" type="text/markdown" href={markdown} />
     <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
     <link rel="sitemap" href={asset('sitemap-index.xml')} />
     <meta name="theme-color" content="#ffc81e" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={entry ? 'article' : 'website'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:locale" content={t('en_US', 'es_AR')} />
     <meta property="og:image" content={abs(asset(`og-${lang}.png`))} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structured)} />
   </head>
   <body>
     <header>
@@ -86,12 +103,7 @@ const person = {
             </a>
           ))}
         </nav>
-        <a
-          class="lg"
-          href={pageUrl(page, other)}
-          hreflang={other}
-          aria-label={t('Ver en español', 'View in English')}
-        >
+        <a class="lg" href={link(other)} hreflang={other} aria-label={t('Ver en español', 'View in English')}>
           {other.toUpperCase()}
         </a>
         <div class="sw" role="group" aria-label={t('View as', 'Ver como')}>
@@ -107,11 +119,11 @@ const person = {
     <main id="content" data-page={page}>
       <slot />
     </main>
-    <section id="ag" class="band" data-src={markdownUrl(page, lang)} hidden>
+    <section id="ag" class="band" data-src={markdown} hidden>
       <div class="in stack">
         <div class="row">
-          <a id="url" href={markdownUrl(page, lang)}>
-            {markdownUrl(page, lang)}
+          <a id="url" href={markdown}>
+            {markdown}
           </a>
           <button id="cp">{t('Copy', 'Copiar')}</button>
         </div>
