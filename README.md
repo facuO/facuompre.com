@@ -26,4 +26,8 @@ npm run format   # ordena el código
 
 ## Publicación
 
-Cada cambio en `main` se publica solo en GitHub Pages (Settings > Pages, con la fuente "GitHub Actions"). La dirección se toma de esa configuración, así que cambiar al dominio propio no requiere tocar el código, solo volver a correr el workflow.
+```sh
+npm run publicar
+```
+
+Compila, revisa y sube el resultado a la rama `gh-pages`, que GitHub Pages muestra en https://facuo.github.io/facuompre.com/. Hay que guardar los cambios en `main` aparte. Con un dominio propio: `SITE=https://midominio.com BASE=/ npm run publicar`.

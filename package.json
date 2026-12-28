@@ -10,6 +10,7 @@
     "check": "astro check",
     "build": "astro build",
     "test": "node scripts/verify-dist.mjs",
+    "publicar": "sh scripts/publicar.sh",
     "preview": "astro preview",
     "format": "prettier --write ."
   },
