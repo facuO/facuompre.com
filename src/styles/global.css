@@ -909,3 +909,99 @@ header .in {
 .prose .back {
   margin-top: 40px;
 }
+.prose h3 {
+  margin: 32px 0 10px;
+}
+.prose table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+}
+.prose th,
+.prose td {
+  padding: 12px 8px 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: bottom;
+}
+.prose thead th {
+  border-bottom: 2px solid var(--ink);
+  font-size: 15px;
+}
+.prose :is(th, td):not(:first-child) {
+  width: 27%;
+  text-align: right;
+}
+.prose td:not(:first-child) {
+  font-size: 22px;
+  font-weight: 600;
+}
+.prose blockquote {
+  margin: 18px 0;
+  padding: 16px 20px;
+  background: var(--tint);
+  border-left: 5px solid var(--y);
+}
+.prose blockquote p + p {
+  margin-top: 4px;
+}
+.days {
+  margin: 20px 0;
+}
+.days ol {
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.days li {
+  padding: 12px 0;
+  background: var(--ink);
+  color: var(--bg);
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+.days .n {
+  --sq: var(--tint);
+}
+.days .x {
+  --sq: var(--r);
+}
+.days .c {
+  --sq: var(--y);
+}
+.days li.n {
+  background: var(--sq);
+  color: var(--ink);
+}
+.days li.x {
+  background: var(--sq);
+  color: #fff;
+}
+.days li.c {
+  background: var(--sq);
+  color: var(--k);
+}
+.days figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 12px;
+  font-size: 15px;
+}
+.days figcaption span::before {
+  content: '';
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 7px;
+  background: var(--sq, var(--ink));
+}
+@media (max-width: 640px) {
+  .days ol {
+    grid-template-columns: repeat(9, 1fr);
+  }
+}

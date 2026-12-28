@@ -48,6 +48,23 @@ export function toMarkdown(html) {
         );
       } else if (tag === 'P' && child.closest('.chat')) {
         blocks.push(`> ${classes.contains('me') ? (spanish ? 'Dueño' : 'Owner') : 'ChatERP'}: ${text}`);
+      } else if (tag === 'BLOCKQUOTE') {
+        blocks.push(
+          child
+            .querySelectorAll('p')
+            .map((p) => `> ${clean(inline(p))}`)
+            .join('\n>\n'),
+        );
+      } else if (tag === 'TABLE') {
+        const rows = child
+          .querySelectorAll('tr')
+          .map((row) => row.querySelectorAll('th, td').map((cell) => clean(inline(cell))));
+        rows.splice(
+          1,
+          0,
+          rows[0].map(() => '---'),
+        );
+        blocks.push(rows.map((row) => `| ${row.join(' | ')} |`).join('\n'));
       } else if (tag === 'P' && text) {
         blocks.push(text);
       } else if (tag === 'LI' && text && !child.querySelector('p, h2, h3, span')) {
