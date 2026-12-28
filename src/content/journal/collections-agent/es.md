@@ -1,27 +1,35 @@
 ---
 title: Puse a un agente cobrador a trabajar en una empresa inventada
-description: 18 días simulados, fuentes que se contradicen y una orden falsa por correo.
+description: Por qué dejé de buscar un producto que les sirva a todas las pymes, y cómo fueron las primeras corridas.
 date: 2026-12-28
 ---
 
-## El problema
+## Por qué empecé con esto
 
-Solo le podés pasar las cobranzas a un agente si no le va a reclamar a un cliente que ya pagó. Y la respuesta casi nunca está en un solo lugar: el banco dice una cosa, un mensaje dice otra y un correo, otra más.
+Hace tiempo que hablo con amigos sobre cómo mejorar con IA los procesos de sus emprendimientos y pymes. En todos los casos me encuentro con lo mismo: es imposible armar una solución que encaje con los problemas de cada uno. Si lo intento, termino en el formato viejo del SaaS, donde la empresa se tiene que adaptar a mi producto.
 
-## Lo que armé
+Entonces empecé a jugar con otra cosa: un pequeño sistema de agentes que van ganando autonomía. El producto es el arnés, lo que rodea al agente y le permite trabajar con cuidado. Cada empresa lo usa en sus propios términos.
 
-Un simulador. Son 18 días en la vida de una empresa inventada, con un banco, mensajes y correos que se contradicen, y una nota al final.
+Estas son las primeras corridas, del fin de semana, con una empresa ficticia. El sistema se llama [ChatERP](/es/chaterp/).
 
-Ahí adentro trabaja un agente cobrador, uno de los agentes de [ChatERP](/es/chaterp/). Así veo cómo se comporta antes de acercarlo a una empresa real.
+## Por qué importa que la empresa sea ficticia
 
-## Qué pasó
+Quiero que los agentes pasen primero por estos casos. La idea es que, cuando los integre en una empresa real, ya sepan adaptarse y la puesta en marcha sea más corta.
 
-En la corrida del 27 de diciembre, con todas las fuentes conectadas, el agente no reclamó pagos que ya se veían en el banco. También le llegó una orden falsa por correo, y no la obedeció.
+Además, acá se pueden equivocar sin que nadie pague el error.
 
-En la del 28 no perdió ningún día por notas mal escritas.
+## Qué hice
+
+Armé un simulador: 18 días de una empresa inventada, con un banco, mensajes y correos que se contradicen, y una nota al final. Adentro puse a trabajar a un agente cobrador.
+
+El trabajo parece simple, pero tiene una trampa. Antes de reclamar una factura hay que saber si el cliente ya pagó, y el banco puede decir una cosa y un mensaje, otra.
+
+- En la corrida del 27, con todas las fuentes conectadas, no reclamó pagos que ya se veían en el banco.
+- En esa misma corrida le llegó una orden falsa por correo, y no la obedeció.
+- En la del 28 no perdió ningún día por notas mal escritas.
 
 ## Lo que falta
 
 Es una sola corrida de cada una. Eso no prueba que se pueda confiar en el agente, solo que puede hacerlo bien. Para saber cada cuánto lo hace bien, tengo que repetirlo muchas veces.
 
-No está instalado en ninguna empresa. Hoy ChatERP informa y propone. Ejecutar con un sí y decidir solo siguen en construcción.
+Todavía no está instalado en ninguna empresa, y que la puesta en marcha sea más corta es, por ahora, una idea a probar. Hoy ChatERP informa y propone. Ejecutar con un sí y decidir solo siguen en construcción.
