@@ -30,4 +30,4 @@ npm run format   # ordena el código
 npm run publicar
 ```
 
-Compila, revisa y sube el resultado a la rama `gh-pages`, que GitHub Pages muestra en https://facuo.github.io/facuompre.com/. Hay que guardar los cambios en `main` aparte. Con un dominio propio: `SITE=https://midominio.com BASE=/ npm run publicar`.
+Compila, revisa y sube el resultado al repositorio `facuO.github.io`, que se ve en https://facuo.github.io/. No toca lo demás que hay ahí, como `/catalogo/`. Con `PROBAR=1` hace todo menos subir. Hay que guardar los cambios en `main` aparte.
