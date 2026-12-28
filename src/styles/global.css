@@ -1005,3 +1005,24 @@ header .in {
     grid-template-columns: repeat(9, 1fr);
   }
 }
+
+/* Labs: el video ancho en pantallas grandes y el alto en el celular */
+.film {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 36px;
+  border-radius: 8px;
+  background: var(--y);
+}
+.film.vertical {
+  display: none;
+}
+@media (max-width: 640px) {
+  .film.horizontal {
+    display: none;
+  }
+  .film.vertical {
+    display: block;
+  }
+}

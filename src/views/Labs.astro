@@ -1,24 +1,76 @@
 ---
-import { helpers, type Lang } from '../lib/i18n';
+import { asset, helpers, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const { t } = helpers(lang);
+const { t, u } = helpers(lang);
 ---
 
 <div class="band y">
+  <div class="in stack">
+    <h1>{t("Labs: what I'm trying out", 'Labs: lo que estoy probando')}</h1>
+    <p class="lead">
+      {t(
+        'Projects of up to ten hours a week, open source when possible. Each one starts with a question.',
+        'Proyectos de hasta diez horas por semana, con código abierto cuando se puede. Cada uno empieza por una pregunta.',
+      )}
+    </p>
+  </div>
+</div>
+<div class="band">
+  <div class="in">
+    <div class="two">
+      <h2>
+        {t(
+          'Can an agent collect without chasing someone who already paid?',
+          '¿Puede un agente cobrar sin reclamarle a quien ya pagó?',
+        )}
+      </h2>
+      <div class="stack">
+        <p class="lead">
+          {t(
+            'I put it to work for 18 days in a made-up company. Seeing only the system, it tried to collect four invoices that were already paid. Seeing the bank and the messages too, none.',
+            'Lo puse a trabajar 18 días en una empresa inventada. Viendo solo el sistema, quiso cobrar cuatro facturas ya pagadas. Viendo también el banco y los mensajes, ninguna.',
+          )}
+        </p>
+        <p>
+          {t(
+            'It is one run of each: I still have to repeat it to know how far it can be trusted.',
+            'Es una corrida de cada una: falta repetirla para saber cuánto se puede confiar en él.',
+          )}{' '}
+          <a href={u('journal') + 'collections-agent/'}>
+            {t('The whole story, in the Journal', 'La historia completa, en el Diario')}
+          </a>
+        </p>
+      </div>
+    </div>
+    {(['horizontal', 'vertical'] as const).map((shape) => (
+      <video
+        class:list={['film', shape]}
+        controls
+        playsinline
+        preload="none"
+        width={shape === 'horizontal' ? 1920 : 1080}
+        height={shape === 'horizontal' ? 1080 : 1350}
+        poster={asset(`video/cobrador-${shape}-${lang}.jpg`)}
+        src={asset(`video/cobrador-${shape}-${lang}.mp4`)}
+        aria-label={t(
+          'One-minute video, no sound: messages the collections agent wrote during the run',
+          'Video de un minuto, sin sonido: mensajes que escribió el agente cobrador durante la corrida',
+        )}
+      />
+    ))}
+  </div>
+</div>
+<div class="band y">
   <div class="in hero">
     <div class="stack">
-      <h1>{t("Labs: what I'm trying out", 'Labs: lo que estoy probando')}</h1>
-      <p class="lead">
-        {t(
-          'Projects of up to ten hours a week, open source when possible. Each one starts with a question.',
-          'Proyectos de hasta diez horas por semana, con código abierto cuando se puede. Cada uno empieza por una pregunta.',
-        )}
-      </p>
+      <h2>
+        {t('How many hours does a machine really run?', '¿Cuántas horas trabaja de verdad una máquina?')}
+      </h2>
       <p>
         {t(
           'This monitor is the first with hardware. A clamp measures the current of a machine and a board logs when it runs and when it stops.',

@@ -26,8 +26,8 @@ for (const file of files) {
   const links = file.endsWith('.md')
     ? [...text.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1])
     : parse(text)
-        .querySelectorAll('[href],[src]')
-        .map((el) => el.getAttribute('href') ?? el.getAttribute('src'));
+        .querySelectorAll('[href],[src],[poster]')
+        .flatMap((el) => ['href', 'src', 'poster'].map((name) => el.getAttribute(name)).filter(Boolean));
   for (const link of links) {
     if (!/^https?:/.test(link) && !exists(link)) errors.push(`${file}: enlace roto ${link}`);
   }
