@@ -1,7 +1,7 @@
 ---
 title: I put a collections agent to work in a made-up company
 description: 18 simulated days, sources that contradict each other and a fake order sent by email.
-date: 2026-12-29
+date: 2026-12-28
 ---
 
 ## The problem

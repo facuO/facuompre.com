@@ -1,7 +1,7 @@
 ---
 title: Puse a un agente cobrador a trabajar en una empresa inventada
 description: 18 días simulados, fuentes que se contradicen y una orden falsa por correo.
-date: 2026-12-29
+date: 2026-12-28
 ---
 
 ## El problema
