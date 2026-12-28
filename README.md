@@ -1,6 +1,6 @@
 # facuompre.com
 
-Web personal de Facundo Ompre. Sitio estático hecho con [Astro](https://astro.build), en inglés (`/`) y español (`/es/`).
+Web personal de Facu Ompré. Sitio estático hecho con [Astro](https://astro.build), en inglés (`/`) y español (`/es/`).
 
 ## Trabajar en el sitio
 

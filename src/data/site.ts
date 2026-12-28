@@ -1,6 +1,6 @@
 import type { PageId, Pair } from '../lib/i18n';
 
-export const NAME = 'Facundo Ompre';
+export const NAME = 'Facu Ompré';
 export const LINKEDIN = 'https://www.linkedin.com/in/facundo-ompre/';
 export const GITHUB = 'https://github.com/facuO';
 
@@ -16,7 +16,7 @@ export const NAV: [PageId, Pair][] = [
 /** Título y descripción de cada página, para buscadores, redes y llms.txt. */
 export const META: Record<PageId, { title: Pair; description: Pair }> = {
   home: {
-    title: ['Facundo Ompre: AI in production', 'Facundo Ompre: IA en producción'],
+    title: ['Facu Ompré: AI in production', 'Facu Ompré: IA en producción'],
     description: [
       'I lead AI and machine learning projects for enterprise clients, and I build my own AI products. Electronics engineer in Córdoba, Argentina.',
       'Lidero proyectos de IA y machine learning para grandes empresas, y construyo mis propios productos con IA. Ingeniero electrónico en Córdoba, Argentina.',
