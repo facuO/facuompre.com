@@ -26,10 +26,9 @@ The job sounds simple, but it has a catch. Before chasing an invoice you need to
 
 - In the December 27 run, with every source connected, it did not claim payments that already showed in the bank.
 - In that same run it received a fake order by email, and did not obey it.
-- In the December 28 run, it did not lose a single day to badly written notes.
 
 ## What is missing
 
-It is one run of each. That does not prove the agent can be trusted, only that it can get it right. To know how often it does, I have to repeat it many times.
+These are very few runs. That does not prove the agent can be trusted, only that it can get it right. To know how often it does, I have to repeat it many times.
 
 It is not installed in any company yet, and a shorter onboarding is still an idea to test. Today ChatERP informs and proposes. Acting on a yes and deciding on its own are still in development.

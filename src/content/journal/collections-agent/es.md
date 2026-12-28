@@ -26,10 +26,9 @@ El trabajo parece simple, pero tiene una trampa. Antes de reclamar una factura h
 
 - En la corrida del 27, con todas las fuentes conectadas, no reclamó pagos que ya se veían en el banco.
 - En esa misma corrida le llegó una orden falsa por correo, y no la obedeció.
-- En la del 28 no perdió ningún día por notas mal escritas.
 
 ## Lo que falta
 
-Es una sola corrida de cada una. Eso no prueba que se pueda confiar en el agente, solo que puede hacerlo bien. Para saber cada cuánto lo hace bien, tengo que repetirlo muchas veces.
+Son muy pocas corridas. Eso no prueba que se pueda confiar en el agente, solo que puede hacerlo bien. Para saber cada cuánto lo hace bien, tengo que repetirlo muchas veces.
 
 Todavía no está instalado en ninguna empresa, y que la puesta en marcha sea más corta es, por ahora, una idea a probar. Hoy ChatERP informa y propone. Ejecutar con un sí y decidir solo siguen en construcción.
